@@ -1,0 +1,59 @@
+from flask import Flask, render_template, request, redirect, url_for, flash
+from flask_sqlalchemy import SQLAlchemy
+from werkzeug.security import generate_password_hash, check_password_hash
+import os
+
+app = Flask(__name__)
+app.config['SECRET_KEY'] = os.urandom(24) # Vital for session security
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///sfss_secure.db'
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+
+db = SQLAlchemy(app)
+
+class User(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    unique_code = db.Column(db.String(20), unique=True, nullable=False)
+    full_name = db.Column(db.String(100), nullable=False)
+    dob = db.Column(db.String(20), nullable=False)
+    password_hash = db.Column(db.String(128))
+    balance = db.Column(db.Float, default=37.75) # Default weekly allowance
+
+@app.route('/')
+def index():
+    return redirect(url_for('register'))
+
+@app.route('/register', methods=['GET', 'POST'])
+def register():
+    if request.method == 'POST':
+        # Collect data from your Interface Design
+        code = request.form.get('unique_code')
+        name = request.form.get('full_name')
+        dob = request.form.get('dob')
+        password = request.form.get('password')
+
+     # Security Check: Ensure unique registration code
+        if User.query.filter_by(unique_code=code).first():
+            flash('Unique Registration Code already in use.')
+            return redirect(url_for('register'))
+
+        # Secure Hashing (Objective: Integrity & Confidentiality)
+        hashed_pw = generate_password_hash(password, method='pbkdf2:sha256')
+        
+        new_user = User(unique_code=code, full_name=name, dob=dob, password_hash=hashed_pw)
+        db.session.add(new_user)
+        db.session.commit()
+        
+        return redirect(url_for('dashboard', user_code=code))
+
+    return render_template('register.html')
+
+@app.route('/dashboard/<user_code>')
+def dashboard(user_code):
+    user = User.query.filter_by(unique_code=user_code).first_or_404()
+    return render_template('dashboard.html', user=user)
+
+if __name__ == '__main__':
+    with app.app_context():
+        db.create_all() # Initialize 'Encrypted' Database
+    app.run(debug=True, host='0.0.0.0', port=5000)
+    
