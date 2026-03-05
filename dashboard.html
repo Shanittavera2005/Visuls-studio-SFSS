@@ -1,0 +1,40 @@
+﻿<!DOCTYPE html>
+<html lang="{{ locale }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% trans %}SFSS - Dashboard{% endtrans %}</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; margin: 0; }
+        .navbar { background: #007bff; color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+        .container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .card { background: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+        .balance-box { text-align: center; padding: 2rem; background: #e7f3ff; border-radius: 8px; border: 2px dashed #007bff; }
+        .balance-amount { font-size: 3rem; color: #007bff; font-weight: bold; }
+        .user-info { margin-top: 1rem; color: #555; }
+        .btn-logout { background: #dc3545; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; }
+        .status-tag { display: inline-block; padding: 5px 10px; border-radius: 20px; font-size: 0.8rem; background: #d4edda; color: #155724; }
+        .locked-tag { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div>{% trans %}SFSS Dashboard{% endtrans %}</div>
+        <a href="{{ url_for('logout') }}" class="btn-logout">{% trans %}Logout{% endtrans %}</a>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2>{% trans %}Welcome back, {{ user.full_name }}!{% endtrans %}</h2>
+            <p>{% trans %}Unique Code:{% endtrans %} {{ user.unique_code }}</p>
+            <p class="status-tag">{% trans %}Account Securely Verified{% endtrans %}</p>
+        </div>
+
+        <div class="balance-box">
+            <p>{% trans %}Available Balance{% endtrans %}</p>
+            <p class="balance-amount">{{ formatted_balance }}</p>
+            <p>{% trans %}Digital Currency Units (Localized){% endtrans %}</p>
+        </div>
+    </div>
+</body>
+</html> 

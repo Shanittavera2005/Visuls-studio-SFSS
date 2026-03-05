@@ -1,0 +1,26 @@
+﻿body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5; /* Added semicolon here */
+    margin: 20px;
+}
+
+h1 {
+    color: #2a7ae2;
+}
+
+input, button {
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+button {
+    background-color: #2a7ae2;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1c5bbf;
+}
